@@ -1,0 +1,336 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, rgba(79, 140, 255, 0.08), transparent 55%),
+    linear-gradient(160deg, #0b0c10 0%, #09121f 40%, #080a12 100%);
+  color: var(--foreground, #f4f7ff);
+}
+
+body,
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+section {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#status-banner {
+  margin-bottom: 2rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(79, 140, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+  min-height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+
+#status-banner {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(79, 140, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  min-height: 2.2rem;
+}
+
+#status-banner[data-variant="success"] {
+  background: rgba(46, 204, 113, 0.12);
+  color: #c5ffd9;
+}
+
+#status-banner[data-variant="error"] {
+  background: rgba(231, 76, 60, 0.15);
+  color: #ffd6d6;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.tab-button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border 0.2s ease;
+}
+
+.tab-button:hover {
+  transform: translateY(-1px);
+  background: rgba(79, 140, 255, 0.18);
+}
+
+.tab-button.active {
+  background: rgba(79, 140, 255, 0.3);
+  border-color: rgba(79, 140, 255, 0.5);
+  box-shadow: 0 0 0 2px rgba(79, 140, 255, 0.15);
+}
+
+.tab-panel {
+  display: none;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 17, 27, 0.72);
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.panel-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 960px) {
+  .panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.panel-card {
+  background: rgba(17, 26, 40, 0.75);
+  border-radius: 16px;
+  padding: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(8, 14, 26, 0.35);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panel-card.stretch {
+  grid-row: span 2;
+}
+
+.panel-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+.panel-description {
+  margin: 0;
+  color: rgba(202, 218, 255, 0.72);
+  font-size: 0.95rem;
+}
+
+.panel-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(79, 140, 255, 0),
+    rgba(79, 140, 255, 0.35),
+    rgba(79, 140, 255, 0)
+  );
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+label > input,
+label > textarea,
+label > select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input,
+textarea,
+select {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(79, 140, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+button {
+  justify-self: start;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(120deg, #6a8bff 0%, #4f8cff 45%, #6d5bff 100%);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(79, 140, 255, 0.35);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+pre {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  max-height: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.inline-inputs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.inline-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+  .inline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.ghost-button {
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(236, 243, 255, 0.92);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.ghost-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.ghost-button.accent {
+  border-color: rgba(79, 140, 255, 0.4);
+  background: rgba(79, 140, 255, 0.18);
+  color: rgba(241, 247, 255, 0.95);
+}
+
+.ghost-button.accent:hover {
+  background: rgba(79, 140, 255, 0.28);
+}
+
+.demo-actions {
+  margin-top: 0.75rem;
+}
+
+.agent-overview {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.agent-candidates ul,
+.agent-log ul,
+.agent-outreach ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.agent-log ul li {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.error {
+  color: #ffbdbd;
+}
+
+details {
+  margin-top: 1rem;
+}
+
+.agent-state {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.agent-outreach ul li strong {
+  color: #bcd6ff;
+}

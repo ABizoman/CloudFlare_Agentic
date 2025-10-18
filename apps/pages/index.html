@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Events Matching AI — Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Events Matching AI — PoC</h1>
+        <p>Plan gigs, manage profiles, and monitor autonomous staffing agents.</p>
+      </header>
+
+      <div id="status-banner" role="status" aria-live="polite"></div>
+
+      <nav class="tab-nav" role="tablist">
+        <button
+          id="tab-gigs"
+          class="tab-button active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-gigs"
+          data-target="gigs"
+        >
+          Gigs
+        </button>
+        <button
+          id="tab-profiles"
+          class="tab-button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-profiles"
+          data-target="profiles"
+        >
+          Profiles
+        </button>
+        <button
+          id="tab-agent"
+          class="tab-button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-agent"
+          data-target="agent"
+        >
+          Agent
+        </button>
+      </nav>
+
+      <section id="panel-gigs" class="tab-panel active" role="tabpanel" aria-labelledby="tab-gigs" data-panel="gigs">
+        <div class="panel-grid">
+          <div class="panel-card">
+            <h2>Create Gig</h2>
+            <p class="panel-description">
+              Capture the basics of a festival or shift and define the critical role you want to fill.
+            </p>
+            <button id="seed-demo-button" type="button" class="ghost-button accent">Reset Demo Data</button>
+            <form id="event-form">
+              <label>
+                Event name
+                <input id="event-name" name="name" required placeholder="Festival 2025" />
+              </label>
+              <div class="inline-grid">
+                <label>
+                  Starts
+                  <input id="event-start" name="start" type="datetime-local" required />
+                </label>
+                <label>
+                  Ends
+                  <input id="event-end" name="end" type="datetime-local" required />
+                </label>
+              </div>
+              <label>
+                Role tag
+                <input id="event-role-tag" name="roleTag" required placeholder="foh" />
+              </label>
+              <label>
+                Must-have skills
+                <input id="event-role-skills" name="skills" placeholder="mixing, stage comms" />
+              </label>
+              <div class="inline-grid">
+                <label>
+                  Budget min
+                  <input id="event-role-budget-min" name="budgetMin" type="number" min="0" placeholder="Optional" />
+                </label>
+                <label>
+                  Budget max
+                  <input id="event-role-budget-max" name="budgetMax" type="number" min="0" placeholder="Optional" />
+                </label>
+              </div>
+              <button type="submit">Save Gig</button>
+            </form>
+          </div>
+          <div class="panel-card">
+            <h2>Launch Matching</h2>
+            <p class="panel-description">
+              Pick a role to kick off outreach and monitor the shortlist the agent will contact.
+            </p>
+            <form id="match-form">
+              <label>
+                Event role
+                <select id="role-select" required>
+                  <option value="">Select a role</option>
+                </select>
+              </label>
+              <button type="submit">Start Agent</button>
+            </form>
+            <div class="panel-divider"></div>
+            <h3>Current Gigs</h3>
+            <pre id="events-preview">[]</pre>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="panel-profiles"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-profiles"
+        data-panel="profiles"
+        hidden
+      >
+        <div class="panel-grid">
+          <div class="panel-card">
+            <h2>New Profile</h2>
+            <p class="panel-description">
+              Add talent profiles with rates and specialities so the agent knows who to contact.
+            </p>
+            <form id="talent-form">
+              <label>
+                Talent name
+                <input id="talent-name" name="name" required placeholder="Alex Morgan" />
+              </label>
+              <label>
+                Role tags
+                <input id="talent-roles" name="roles" required placeholder="foh, mixing" />
+              </label>
+              <label>
+                Skills
+                <input id="talent-skills" name="skills" placeholder="audio, rf, comms" />
+              </label>
+              <div class="inline-grid">
+                <label>
+                  Rate min
+                  <input id="talent-min-rate" name="minRate" type="number" min="0" placeholder="Optional" />
+                </label>
+                <label>
+                  Rate max
+                  <input id="talent-max-rate" name="maxRate" type="number" min="0" placeholder="Optional" />
+                </label>
+              </div>
+              <button type="submit">Save Profile</button>
+            </form>
+          </div>
+          <div class="panel-card">
+            <h2>Roster</h2>
+            <p class="panel-description">
+              Review the available profiles and confirm their coverage tags before launching outreach.
+            </p>
+            <pre id="talent-preview">[]</pre>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="panel-agent"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-agent"
+        data-panel="agent"
+        hidden
+      >
+        <div class="panel-grid">
+          <div class="panel-card stretch">
+            <h2>Agent Timeline</h2>
+            <p class="panel-description">
+              Track the agent’s current state, outreach drafts, parsed replies, and follow-up schedule.
+            </p>
+            <div id="agent-state" class="agent-state">
+              <p>No agent selected.</p>
+            </div>
+          </div>
+          <div class="panel-card">
+            <h2>Simulate Reply</h2>
+            <p class="panel-description">
+              Send a quick reply payload to mimic candidate responses and watch the agent adapt.
+            </p>
+            <form id="agent-reply-form" class="hidden">
+              <label>
+                Talent
+                <select id="reply-talent-id" name="talentId" required>
+                  <option value="">Select candidate</option>
+                </select>
+              </label>
+              <label>
+                Availability
+                <select id="reply-available" name="available">
+                  <option value="true">Yes — lock them in</option>
+                  <option value="false">No / counter offer</option>
+                </select>
+              </label>
+              <label>
+                Counter rate
+                <input id="reply-counter" name="counterRate" type="number" min="0" placeholder="Optional" />
+              </label>
+              <label>
+                Notes
+                <textarea id="reply-notes" name="notes" rows="3" placeholder="Short message"></textarea>
+              </label>
+              <button type="submit">Send Reply</button>
+            </form>
+            <div id="demo-actions" class="demo-actions hidden">
+              <button type="button" data-demo="accept" class="ghost-button">Accept at quoted rate</button>
+              <button type="button" data-demo="counter" class="ghost-button">Counter with higher rate</button>
+              <button type="button" data-demo="decline" class="ghost-button">Decline with note</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./main.js" type="module"></script>
+  </body>
+</html>
