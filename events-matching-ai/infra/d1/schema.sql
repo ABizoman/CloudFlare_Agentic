@@ -1,0 +1,1 @@
+-- D1 schema placeholder for events, talent, matches, threads, offers, and vectors.
